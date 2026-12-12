@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alix Beaupré">
+<title>My reporter</title>
+<link href="style.css" rel="stylesheet" type="text/css">
+<script>
+function GetCookie(nom) {
+nom = nom + "=";
+var liste = document.cookie.split(';');
+for (var i = 0; i < liste.length; i++) {
+var c = liste[i];
+while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+if (c.indexOf(nom) == 0) return c.substring(nom.length, c.length);
+}
+return null;
+}
+function ShowReporter() {
+let reporter = GetCookie("reporter");
+if (reporter == "maryse") {
+document.getElementById("div1").style.display = "block";
+}
+if (reporter == "elise") {
+document.getElementById("div2").style.display = "block";
+}
+}
+window.onload = ShowReporter;
+</script>
+</head>
+<body>
+<header>
+<h1>MY REPORTER</h1>
+</header>
+<script src="menu.js"></script>
+<h2>Your choice</h2>
+<div id="div1" class="cache">
+<p><img src="MaryseBurgot.jpg" width="300" alt="Maryse Burgot"></p>
+</div>
+<div id="div2" class="cache">
+<p><img src="EliseLucet.jpg" width="300" alt="Elise Lucet"></p>
+</div>
+<p><a href="cookies1.html">Back to the question</a></p>
+<script src="footer.js"></script>
+</body>
+</html>
