@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>FROM CURIOSITY TO JOURNALISM</title>
+<meta charset="utf-8">
+<meta name="author" content="Alix Beaupré">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="style.css" rel="stylesheet" type="text/css">
+<script>
+function createParagraph() {
+let name = prompt("Enter your first name");
+if (name == "") {
+alert("Please enter your first name");
+}
+else {
+let para = document.createElement("p");
+para.textContent = "Your name is " + name;
+document.body.appendChild(para);
+let Title = document.querySelector("h1");
+Title.textContent = name;
+}
+}
+</script>
+</head>
+<body>
+<header>
+<a class="login" href="email.html">Login</a>
+<h1>FROM CURIOSITY TO JOURNALISM</h1>
+</header>
+<script src="menu.js"></script>
+<section>
+<h2>What made me want to become a journalist?</h2>
+<table>
+<tr>
+<td>
+<p>When I was 10, I used to rewrite the story of the Three Little Pigs. A little while later, I wrote a comic book about global warming.</p>
+<p>A promising start to life. Here, you’ll discover who I am and how I came to pursue a career in journalism.</p>
+</td>
+</tr>
+</table>
+<p><button onclick="createParagraph()">Click me</button></p>
+<p><img src="photo2.jpg" width="400" alt="An aspiring reporter, that could soon be me!"></p>
+</section>
+<script src="footer.js"></script>
+</body>
+</html>

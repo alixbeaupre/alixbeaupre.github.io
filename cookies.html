@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cookies example</title>
+<script>
+function Createx() {
+document.cookie = "x=5";
+}
+function SeeAllCookies() {
+alert(document.cookie);
+}
+function Seex() {
+alert(GetCookie("x"));
+}
+function GetCookie(nom) {
+nom = nom + "=";
+var liste = document.cookie.split(';');
+for (var i = 0; i < liste.length; i++) {
+var c = liste[i];
+while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+if (c.indexOf(nom) == 0) return c.substring(nom.length, c.length);
+}
+return null;
+}
+</script>
+</head>
+<body>
+<h1>This page must be on the internet to work</h1>
+<button onclick="SeeAllCookies()">document.cookie</button>
+<button onclick="Seex()">See x</button>
+<button onclick="Createx()">Create cookie x=5</button>
+</body>
+</html>

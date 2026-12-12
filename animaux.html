@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My favorite animal</title>
+<meta charset="utf-8">
+<meta name="author" content="Alix Beaupré">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="style.css" rel="stylesheet" type="text/css">
+<script>
+function DisplayAnimal() {
+let div1 = document.getElementById("div1");
+let div2 = document.getElementById("div2");
+if (document.choixAnimal.animal[0].checked) {
+div1.style.display = "block";
+div2.style.display = "none";
+}
+else {
+div1.style.display = "none";
+div2.style.display = "block";
+}
+}
+</script>
+</head>
+<body>
+<header>
+<a class="login" href="email.html">Login</a>
+<h1>What is my favorite animal?</h1>
+</header>
+<script src="menu.js"></script>
+<section>
+<form name="choixAnimal">
+<p>
+<input type="radio" name="animal" onclick="DisplayAnimal()">Cat
+<input type="radio" name="animal" onclick="DisplayAnimal()">Dog
+</p>
+</form>
+<div id="div1" class="cache">
+<h2>Cat</h2>
+<p><img src="cat.jpg" width="300" alt="A cat"></p>
+</div>
+<div id="div2" class="cache">
+<h2>Dog</h2>
+<p><img src="dog.jpg" width="300" alt="A dog"></p>
+</div>
+</section>
+<script src="footer.js"></script>
+</body>
+</html>

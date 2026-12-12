@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Weather</title>
+<meta charset="utf-8">
+<meta name="author" content="Alix Beaupré">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<header>
+<a class="login" href="email.html">Login</a>
+<h1>Weather</h1>
+</header>
+<script src="menu.js"></script>
+<section>
+<h2>The current weather in Paris</h2>
+<div id="weather"></div>
+<p><img src="soleil.jpg" width="150" alt="Sun">&nbsp;&nbsp;&nbsp;&nbsp;<img src="pluie.jpg" width="150" alt="Rain cloud"></p>
+</section>
+<script>
+async function getWeather() {
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current_weather=true";
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    const weatherDiv = document.getElementById("weather");
+    weatherDiv.innerHTML = `
+      <p>Temperature: ${data.current_weather.temperature}°C</p>
+      <p>Wind Speed: ${data.current_weather.windspeed} km/h</p>
+    `;
+  } catch (error) {
+    console.error("Error fetching data:", error);
+  }
+}
+window.onload = getWeather;
+</script>
+<script src="footer.js"></script>
+</body>
+</html>

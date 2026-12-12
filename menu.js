@@ -1,0 +1,1 @@
+document.write('<nav><a href="index.html">Home</a><a href="carte.html">Map</a><a href="graphiques.html">Graphs</a><a href="weather.html">Weather</a><a href="qcm.html">Quiz</a><a href="animaux.html">Animals</a></nav>')
